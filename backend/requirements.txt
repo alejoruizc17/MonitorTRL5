@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+paramiko
+pywinrm
+apscheduler
+sqlalchemy
+python-multipart
+
