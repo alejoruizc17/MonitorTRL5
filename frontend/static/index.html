@@ -2,65 +2,66 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Monitor TRL5 - Dashboard</title>
-
-    <!-- BOOTSTRAP -->
+    <title>Login - MonitorTRL5</title>
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="config.js"></script>
 
-    <!-- CHART.JS -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background: #111;
+            color: #eee;
+        }
+        .login-box {
+            max-width: 400px;
+            margin: 100px auto;
+            padding: 30px;
+            background: #1c1c1c;
+            border-radius: 12px;
+            box-shadow: 0 0 10px #000;
+        }
+    </style>
 </head>
 
-<body class="bg-dark text-light">
+<body>
 
-<nav class="navbar navbar-dark bg-black px-4">
-    <span class="navbar-brand">📊 Monitor TRL5 Dashboard</span>
-</nav>
+<div class="login-box">
+    <h3 class="text-center mb-4">🔐 MonitorTRL5</h3>
 
-<div class="container mt-4">
-
-    <h3 class="mb-3">🖥️ Estado General</h3>
-
-    <div id="servers-section" class="row g-3">
-        <!-- Aquí JS insertará tarjetas con información -->
+    <div class="mb-3">
+        <label>Usuario</label>
+        <input type="text" id="user" class="form-control">
     </div>
 
-    <hr class="border-secondary my-4">
-
-    <h3>📈 Gráficas por Servidor</h3>
-
-    <div class="row">
-        <div class="col-12 col-md-6">
-            <canvas id="cpuChart"></canvas>
-        </div>
-        <div class="col-12 col-md-6">
-            <canvas id="ramChart"></canvas>
-        </div>
+    <div class="mb-3">
+        <label>Contraseña</label>
+        <input type="password" id="pass" class="form-control">
     </div>
 
-    <hr class="border-secondary my-4">
+    <button class="btn btn-primary w-100" onclick="login()">Ingresar</button>
 
-    <h3>🚨 Alertas Recientes</h3>
-    <table class="table table-dark table-striped" id="alertTable">
-        <thead>
-            <tr>
-                <th>Host</th>
-                <th>Sistema</th>
-                <th>Tipo</th>
-                <th>Mensaje</th>
-                <th>Nivel</th>
-                <th>Fecha</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
-
+    <p id="error" class="text-danger text-center mt-3"></p>
 </div>
 
-<script src="app.js"></script>
+<script>
+    function login() {
+        const u = document.getElementById("user").value;
+        const p = document.getElementById("pass").value;
+
+        if (u === DEMO_USER && p === DEMO_PASS) {
+            localStorage.setItem("logged", "true");
+            window.location.href = "dashboard.html";
+        } else {
+            document.getElementById("error").innerText = "Usuario o contraseña incorrectos";
+        }
+    }
+
+    // Si ya está logueado, enviar directo al dashboard
+    if (localStorage.getItem("logged") === "true") {
+        window.location.href = "dashboard.html";
+    }
+</script>
+
 </body>
 </html>
 

@@ -1,0 +1,26 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-black px-4 mb-4">
+    <a class="navbar-brand" href="dashboard.html">📊 MonitorTRL5</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#menu" aria-controls="menu" aria-expanded="false">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav me-auto">
+            <li class="nav-item"><a class="nav-link" href="dashboard.html">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="credenciales.html">Credenciales</a></li>
+            <li class="nav-item"><a class="nav-link" href="servidores.html">Servidores</a></li>
+        </ul>
+
+        <button class="btn btn-danger" onclick="logout()">Cerrar Sesión</button>
+    </div>
+</nav>
+
+<script>
+    // Redirigir si no está logueado
+    if (localStorage.getItem("logged") !== "true") {
+        window.location.href = "index.html";
+    }
+</script>
+

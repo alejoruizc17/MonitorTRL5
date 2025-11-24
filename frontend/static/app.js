@@ -1,4 +1,4 @@
-const API_BASE = "http://monitor.trl5:8000";
+// const API_BASE = "http://monitor.trl5:8000";
 
 // =======================
 // 1. Mostrar Servidores

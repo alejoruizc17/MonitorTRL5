@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Credenciales - MonitorTRL5</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <script src="config.js"></script>
+
+    <style>
+        body { background: #111; color: #ddd; }
+        .card { background: #1b1b1b; border: 1px solid #333; }
+        label { font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<div id="navbar"></div>
+
+<script>
+fetch("navbar.html")
+  .then(res => res.text())
+  .then(html => document.getElementById("navbar").innerHTML = html);
+</script>
+
+<div class="container mt-4">
+
+    <h2>🔐 Gestión de Credenciales</h2>
+    <hr class="border-secondary">
+
+    <button class="btn btn-success mb-3" onclick="toggleForm()">➕ Nueva Credencial</button>
+
+    <div id="formBox" class="card p-3 mb-4" style="display:none;">
+        <h4>Nueva Credencial</h4>
+
+        <div class="mb-3">
+            <label>Usuario</label>
+            <input id="user" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Contraseña</label>
+            <input id="pass" class="form-control" type="password">
+        </div>
+
+        <div class="mb-3">
+            <label>Tipo</label>
+            <select id="type" class="form-control">
+                <option value="linux">Linux</option>
+                <option value="windows">Windows</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label>Descripción</label>
+            <input id="desc" class="form-control">
+        </div>
+
+        <button class="btn btn-primary" onclick="guardar()">Guardar</button>
+    </div>
+
+    <h4>Credenciales Registradas</h4>
+
+    <table class="table table-dark table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Usuario</th>
+                <th>Tipo</th>
+                <th>Descripción</th>
+                <th>Fecha</th>
+            </tr>
+        </thead>
+        <tbody id="tablaCredenciales"></tbody>
+    </table>
+
+</div>
+
+<script>
+const api = API_BASE;
+
+function toggleForm() {
+    document.getElementById("formBox").style.display =
+        document.getElementById("formBox").style.display === "none" ? "block" : "none";
+}
+
+function cargar() {
+    fetch(api + "/credentials")
+        .then(r => r.json())
+        .then(data => {
+            let html = "";
+            data.forEach(c => {
+                html += `
+                    <tr>
+                        <td>${c.id}</td>
+                        <td>${c.username}</td>
+                        <td>${c.type}</td>
+                        <td>${c.description}</td>
+                        <td>${c.created_at}</td>
+                    </tr>
+                `;
+            });
+            document.getElementById("tablaCredenciales").innerHTML = html;
+        });
+}
+
+function guardar() {
+    const payload = {
+        username: document.getElementById("user").value,
+        password: document.getElementById("pass").value,
+        type: document.getElementById("type").value,
+        description: document.getElementById("desc").value
+    };
+
+    fetch(api + "/credentials", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify(payload)
+    })
+    .then(r => r.json())
+    .then(() => {
+        alert("Credencial creada");
+        cargar();
+        toggleForm();
+    });
+}
+
+cargar();
+</script>
+
+</body>
+</html>
